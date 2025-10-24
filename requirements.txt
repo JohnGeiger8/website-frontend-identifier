@@ -1,0 +1,27 @@
+# API & Server
+fastapi
+uvicorn[standard]
+python-multipart
+pydantic
+
+# ML stack
+torch
+torchvision
+numpy
+Pillow
+scikit-learn
+
+# Experiment tracking & data versioning
+mlflow
+dvc
+
+# OCR & image utils
+pytesseract
+opencv-python
+
+# DX & misc
+loguru
+python-dotenv
+black
+isort
+pytest
