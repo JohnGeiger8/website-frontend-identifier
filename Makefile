@@ -14,8 +14,7 @@ PYTEST := $(VENV)/bin/pytest
 # ---- Helpers ----
 .PHONY: help
 help: ## Show this help
-	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "[36m%-16s[0m %s
-", $$1, $$2}'
+	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "[36m%-16s[0m %s", $$1, $$2}'
 
 # ---- Environment ----
 .PHONY: venv
@@ -46,7 +45,8 @@ ingest: ## Capture screenshots & weak labels
 train: ## Train classifier head
 	$(PYTHON) ml/train.py
 
-.PHONY: calibrate\ ncalibrate: ## Temperature scaling
+.PHONY: calibrate
+calibrate: ## Temperature scaling
 	$(PYTHON) ml/calibrate.py
 
 .PHONY: evaluate
