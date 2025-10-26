@@ -1,12 +1,23 @@
+import { HttpClient } from '@angular/common/http';
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  standalone: true,
   templateUrl: './app.html',
-  styleUrl: './app.scss'
+  styleUrls: ['./app.scss']
 })
 export class App {
-  protected readonly title = signal('website-frontend-stack-identifier');
+  title = 'StackDetector';
+  apiStatus = signal<string | null>(null);
+
+  constructor(private http: HttpClient) {}
+
+  ping() {
+    this.http.get<{ status: string }>('http://localhost:8000/api/v1/healthz')
+      .subscribe({
+        next: (res) => this.apiStatus.set(res.status),
+        error: () => this.apiStatus.set('error')
+      });
+  }
 }
