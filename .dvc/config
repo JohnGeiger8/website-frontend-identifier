@@ -1,4 +1,7 @@
 [core]
-    remote = hf
-['remote "hf"']
-    url = https://huggingface.co/datasets/JohnGeiger8/front-end-stack-id-data.git
+    remote = dagshub
+['remote "dagshub"']
+    url = https://dagshub.com/JohnGeiger8/website-frontend-identifier.dvc
+    auth = basic
+    user = JohnGeiger8
+    password = a457d03d5b2784bc5d219e479cac6310d3b363c2
