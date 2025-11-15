@@ -5,3 +5,5 @@
     auth = basic
     user = JohnGeiger8
     password = a457d03d5b2784bc5d219e479cac6310d3b363c2
+    read_timeout = 300
+    connect_timeout = 300
