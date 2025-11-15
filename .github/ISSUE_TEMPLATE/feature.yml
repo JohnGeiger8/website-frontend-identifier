@@ -1,0 +1,40 @@
+name: Feature
+description: Create a feature/story
+labels: [feature]
+body:
+  - type: input
+    id: epic
+    attributes:
+      label: Epic
+      placeholder: epic:A
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance Criteria
+      description: Bullet points; each must be testable.
+      value: |
+        - [ ] 
+        - [ ] 
+  - type: textarea
+    id: tasks
+    attributes:
+      label: Tasks
+      value: |
+        - [ ] 
+        - [ ] 
+  - type: input
+    id: dependencies
+    attributes:
+      label: Dependencies (IDs or URLs)
+  - type: dropdown
+    id: size
+    attributes:
+      label: Estimate
+      options:
+        - size:S
+        - size:M
+        - size:L
